@@ -1,5 +1,7 @@
 # Contamination Audit
 
+[![CI](https://github.com/RishbhaJain/contamination-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/RishbhaJain/contamination-audit/actions/workflows/ci.yml)
+
 Detection and audit tooling for benchmark contamination in open post-training
 corpora (s1K, the Tülu 3 SFT mixture, OpenThoughts-114K) against MATH-500.
 
