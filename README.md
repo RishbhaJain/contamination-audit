@@ -5,11 +5,33 @@
 Detection and audit tooling for benchmark contamination in open post-training
 corpora (s1K, the Tülu 3 SFT mixture, OpenThoughts-114K) against MATH-500.
 
+## Recruiter snapshot
+
+This is a reproducibility study of how underspecified decontamination methods
+change both the reported count and the identity of flagged benchmark items.
+
+| Evidence | Current finding |
+|---|---|
+| Sensitivity to unspecified implementation choices | Flagged MATH-500 counts vary by up to **11.6x** |
+| Agreement between plausible implementations | Flagged sets overlap at only **Jaccard 0.08-0.22** |
+| Reproducibility surface | Paper-to-script map, tracked tables and figures, and **22 tests** for silent failure paths |
+| Execution boundary | Detection stages run on CPU; behavioral stages are explicitly marked as GPU-dependent |
+
+These are the current findings of the rewrite, not claims carried forward from the
+earlier submission. See the limitations section below for the prior artifact and
+the claims that failed re-analysis.
+
 **Artifact.** See [`ARTIFACT.md`](ARTIFACT.md) for how to reproduce the paper
 (`make paper`). The filter reimplementations are in
 `src/contamination_audit/filters.py`; the temporal control benchmark sets are
 `data/raw/bench_{measure,control}.jsonl`.
 
+## Collaboration and ownership
+
+This is collaborative research. The current repository history includes
+RishbhaJain-authored CI and maintenance commits alongside earlier coauthor work;
+the paper artifacts and analyses should therefore be read as shared work rather
+than as a solo implementation.
 **Current direction.** The project is being rewritten around a different claim: that
 published decontamination descriptions underdetermine their own implementations, so a
 third party cannot verify them. Varying only parameters no specification states — above
